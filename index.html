@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetri Electronics - Invoice System</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <h2>Vetri Electronics</h2>
+    <a href="#" onclick="showPage('dashboard')" class="active">Dashboard</a>
+    <a href="#" onclick="showPage('create')">+ Create Invoice</a>
+    <a href="#" onclick="showPage('invoices')">View Invoices</a>
+  </div>
+
+  
+  <div class="content">
+    
+    <div id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Total Invoices</h3>
+          <p id="totalInvoices">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Amount</h3>
+          <p id="totalAmount">₹0</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="create" style="display:none;">
+      <h2>Create New Invoice</h2>
+
+      <div class="form-section">
+        <h3>Customer Information</h3>
+        <div class="form-group">
+          <input type="text" id="customerName" placeholder="Customer Name">
+          <input type="text" id="customerPhone" placeholder="Phone Number">
+        </div>
+        <div class="form-group">
+          <input type="email" id="customerEmail" placeholder="Customer Email">
+          <input type="text" id="customerAddress" placeholder="Customer Address">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Product Information</h3>
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>GST %</th>
+              <th>GST Amt</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn" onclick="addProduct()">+ Add Product</button>
+      </div>
+
+      <div class="summary">
+        <p>Subtotal: ₹<span id="subtotal">0</span></p>
+        <p>Total GST: ₹<span id="gstTotal">0</span></p>
+        <h3>Total Amount: ₹<span id="grandTotal">0</span></h3>
+      </div>
+
+      <div class="form-section">
+        <h3>Additional Information</h3>
+        <div class="form-group">
+          <input type="date" id="invoiceDate">
+          <input type="date" id="dueDate">
+        </div>
+        <input type="text" id="notes" placeholder="Notes (Optional)">
+      </div>
+
+      <button class="btn" onclick="generateInvoice()">Generate Invoice (PDF)</button>
+    </div>
+
+    
+    <div id="invoices" style="display:none;">
+      <h2>All Invoices</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceList"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script src="JS/script.js">
+  </script>
+
+</body>
+</html>
